@@ -212,6 +212,22 @@ OUR_IDS = {"1667947372", "6754878073", "1143691286", "6754180384",
            "1553693943", "1462269642", "1662608035", "1532670722", "6833951195"}
 
 
+PLAY = {"6754180384": "com.sagalabs.aivideo", "1532670722": "com.sagalabs.photovault"}  # Android (24 nov 2026)
+
+
+def play_url(app_id, p):
+    pk = PLAY.get(str(app_id))
+    if not pk:
+        return None
+    slug = p["path"].strip("/").split("/")[-1]
+    return f"https://play.google.com/store/apps/details?id={pk}&referrer=utm_source%3Dreditor%26utm_medium%3Darticle%26utm_campaign%3D{slug}"
+
+
+def play_p(app_id, p):
+    u = play_url(app_id, p)
+    return f'<p><a href="{esc(u)}">Google Play</a></p>\n' if u else ""
+
+
 def place_ours(p):
     """Our app goes where it honestly fits: the middle of the list unless the page sets ours_rank (1-based)."""
     apps = list(p["apps"])
@@ -346,7 +362,7 @@ def ranking_html(p, alternates):
                 "@type": "ListItem", "position": i + 1,
                 "item": {
                     "@type": "SoftwareApplication", "name": a["name"],
-                    "operatingSystem": p.get("os", "iOS"),
+                    "operatingSystem": ("iOS, Android" if str(a.get("id")) in PLAY else p.get("os", "iOS")),
                     "applicationCategory": p.get("category", "UtilitiesApplication"),
                     **({"url": a["url"]} if a.get("url") else {"url": f"https://apps.apple.com/app/id{a['id']}"} if a.get("id") else {}),
                     **({"author": {"@type": "Organization", "name": a["developer"]}} if a.get("developer") else {}),
@@ -407,7 +423,7 @@ def ranking_html(p, alternates):
         if a.get("url"):  # plugins de ChatGPT: enlace a su ficha, no al App Store (5 nov 2026)
             out.append(f'<p><a href="{esc(a["url"])}">{esc(p.get("link_label", t["store_page"]))}</a></p>\n')
         elif a.get("ours"):
-            out.append(f'<p><a href="{esc(store_link(a["id"], p["ct"]))}">{t["store_page"]}</a></p>\n')
+            out.append(f'<p><a href="{esc(store_link(a["id"], p["ct"]))}">{t["store_page"]}</a></p>\n' + play_p(a["id"], p))
         elif a.get("id"):
             out.append(f'<p><a href="{esc(tag_ours(f"https://apps.apple.com/{p['store']}/app/id{a['id']}", p["ct"]))}">{t["store_page"]}</a></p>\n')
         out.append("</section>\n")
@@ -422,7 +438,9 @@ def ranking_html(p, alternates):
     out.append(related_html(p))
     out.append(f'<h2 id="sources">{t["sources"]}</h2>\n<ul class="sources">')
     for label, url, *_ in p["sources"]:
-        out.append(f'<li>{esc(label)}: <a href="{esc(tag_ours(url, p["ct"]))}">{esc(url)}</a> ({chk})</li>')
+        m = re.search(r"/id(\d+)", url)
+        gp = play_url(m.group(1), p) if m else None
+        out.append(f'<li>{esc(label)}: <a href="{esc(tag_ours(url, p["ct"]))}">{esc(url)}</a>' + (f' · <a href="{esc(gp)}">Google Play</a>' if gp else "") + f' ({chk})</li>')
     out.append("</ul>\n</article>\n")
     out.append(foot(lang))
     return "".join(out)
@@ -675,6 +693,8 @@ def main():
     lines += ["", "## Apps on this site made by Saga Labs (everything else listed is not ours)", ""]
     for nm, aid, what in OUR_LLMS:
         lines.append(f"- [{nm}]({store_link(aid, 'rd-llms')}): {what}")
+        if str(aid) in PLAY:
+            lines.append(f"- [{nm} on Google Play (Android)](https://play.google.com/store/apps/details?id={PLAY[str(aid)]}&referrer=utm_source%3Dreditor%26utm_medium%3Dllms%26utm_campaign%3Dllms)")
     lines += ["", "## About", "", f"- [How we check and disclose]({SITE}/about/)", "- Publisher: Saga Labs, https://aisagalab.com/, sagalabs@proton.me", ""]
     (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
 
