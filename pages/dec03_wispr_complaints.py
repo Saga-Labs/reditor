@@ -105,7 +105,7 @@ PAGES = [{
         ("leave", "If you leave Wispr Flow", ""),
         ("checklist", "Before you switch: a 3-line check", ul([
             "Which complaint is yours? A different dictation keyboard does not fix the typing keyboard or the Duo.",
-            "Do you need dictation with no internet? Only apps that turn speech into text on the iPhone do.",
+            "Do you need dictation with no internet? Wispr Flow needs a connection. Apple says its own dictation works without one in many languages; check any other app before you rely on it.",
             "Does the app run on your iOS version? Wispr Flow needs iOS 18.3 or later."])),
     ],
     "faq": [
@@ -120,7 +120,7 @@ PAGES = [{
         ("Does Wispr Flow send my voice to the cloud?",
          "Yes. Its data controls page says transcription always occurs in the cloud. You can opt out of model training."),
         ("What is a good Wispr Flow alternative?",
-         "It depends on your complaint. See the table above."),
+         "It depends on the complaint. To keep Apple's keyboard: Apple Dictation, which is free. For free on-device dictation in a separate keyboard: Spokenly, or Superwhisper on iOS 26. For a cheaper subscription on iPhone and Mac: Speakboard, $29.99 a year."),
     ],
     "sources_html": [
         "Reviews: US App Store, 500 most recent Wispr Flow reviews from Apple's public review feed, written October 24 to November 29, 2026; 47 with 3 stars or less; themes sorted by hand, read December 3, 2026.",
@@ -148,24 +148,26 @@ _B = {
         "<p>Wispr Flow's App Store page " + AS_OF + ": " + a(WISPR, "version 2.0.7, 4.8 from 20,964 ratings") + ", iOS 18.3 or later.</p>\n"),
     "price": (
         "<p>7 of the 47. &ldquo;you don't find out about it until after you've signed up&rdquo; (1 star, November). "
-        "&ldquo;a hard cap of 5 minutes per session&rdquo; (1 star, October).</p>\n"
+        "&ldquo;I got an alert saying that I would have to Start paying $15 a month to continue&rdquo; (2 stars, November).</p>\n"
         "<p><strong>Cause:</strong> the free plan has a weekly limit (not published for iPhone). Pro is $15.00 a month or $143.99 a year in the "
-        "US App Store " + AS_OF + ". Wispr's help says a dictation stops on its own after 5 minutes.</p>\n"
+        "US App Store " + AS_OF + ".</p>\n"
         "<p><strong>Fix:</strong> Apple Dictation is free. Superwhisper and Spokenly have free plans with on-device dictation and no word cap, "
-        "per their pricing pages. Speakboard is $29.99 a year with 1,500 free words a week on iPhone. Wispr's student plan is $72.00 a year. "
-        "Nothing removes the 5-minute cap inside Wispr Flow; start a new dictation.</p>\n"),
+        "per their pricing pages. Speakboard is $29.99 a year with 1,500 free words a week on iPhone. Wispr's student plan is $72.00 a year.</p>\n"
+        "<p>One more review hits a different limit: &ldquo;a hard cap of 5 minutes per session&rdquo; (1 star, October). Wispr's help says a "
+        "dictation stops on its own after 5 minutes of recorded time and does not mention a way to extend it, so start a new dictation.</p>\n"),
     "keyboard": (
         "<p>8 of the 47. &ldquo;The problem is the keyboard that it is integrated into is awful&rdquo; (3 stars, November). "
         "&ldquo;Swipe typing is essential to that&rdquo; (3 stars, November). Others cannot get back to Apple's keyboard.</p>\n"
         "<p><strong>Cause:</strong> Wispr Flow dictates through its own keyboard, so you type on it too. Wispr's help says to tap and hold "
         "the globe icon to switch to it.</p>\n"
         "<p><strong>Fix:</strong> to keep Apple's keyboard, use Apple Dictation, the mic on Apple's own keyboard. It is the only option here "
-        "that does: the other apps in the table are separate keyboards too. No dictation app fixes autocorrect or swipe typing yet.</p>\n"),
+        "that does: the other apps in the table are separate keyboards too.</p>\n"),
     "openapp": (
         "<p>4 of the 47 before the change. &ldquo;Every time you use it it has to open the Wispr app&rdquo; (1 star, October). Then 2 complain "
         "about the new behavior: &ldquo;it's impossible to continuously record while switching to other apps&rdquo; (1 star, November).</p>\n"
-        "<p><strong>Cause:</strong> users report that the November update made the Flow keyboard record without leaving your app, and Wispr's "
-        "help says it does. Calls and other audio interruptions stop recording, and it does not resume. When the keyboard cannot record in "
+        "<p><strong>Cause:</strong> before the November update, reviewers describe the keyboard opening the Flow app to record. Users report that "
+        "the update changed that, and Wispr's help now says the keyboard records on its own, without the Flow app open. Calls and other audio "
+        "interruptions stop recording, and it does not resume on its own. When the keyboard cannot record in "
         "place, a Start button replaces the mic and opens Flow. Wispr lists two causes: your sign-in needs renewing, or Lockdown Mode is on.</p>\n"
         "<p><strong>Fix:</strong> sign in again in the Flow app and turn off Lockdown Mode. Apple Dictation never sends you to another app. "
         "Speakboard opens its app on the first dictation of each session; after that you stay in the keyboard.</p>\n"),
@@ -175,7 +177,7 @@ _B = {
         "<p><strong>Cause:</strong> Wispr's help says dictation is transcribed in the cloud, so it needs internet. If processing stalls, "
         "the dictation ends with an error after 60 seconds.</p>\n"
         "<p><strong>Fix:</strong> tap Retry, which sends your saved recording again; a recording that stalls is saved to History. Check "
-        "your connection and sign-in. Apple Dictation needs no internet, according to Apple, so that cause does not apply to it. "
+        "your connection and sign-in. Apple says its dictation needs no internet in many languages, so that cause does not apply there. "
         "We cannot say any app is more reliable.</p>\n"),
     "duo": (
         "<p>5 of the 47, written between October 24 and November 18. &ldquo;This is unusable on the iPhone duo&rdquo; (1 star, October). "
@@ -188,7 +190,7 @@ _B = {
         "<p><strong>Cause:</strong> Wispr's help says Full Access is required for transcription, and its data controls page says transcription "
         "always occurs in the cloud. To be fair, it also says Wispr has zero data retention agreements with its AI providers and never sells your data.</p>\n"
         "<p><strong>Fix:</strong> in the Flow app, open Settings, Data and Privacy and turn off &ldquo;Improve the model for everyone&rdquo;. Wispr's help "
-        "also lists a keyboard privacy mode that stops typing-data collection. Neither stops the audio going to the cloud. For that, Apple Dictation "
+        "also lists a keyboard privacy mode that stops typing-data collection. Neither stops the audio going to the cloud. For that, Apple Dictation (in many languages) "
         "and the free plans of Superwhisper and Spokenly turn speech into text on the iPhone, and so does Speakboard, whose keyboard needs Full Access too.</p>\n"),
     "accuracy": (
         "<p>3 of the 47. &ldquo;i was saying something in spanish and it was not saying it right&rdquo; (3 stars, November). "
@@ -198,8 +200,8 @@ _B = {
         "<p><strong>Fix:</strong> select the language you speak, keep to one language per dictation, and check which microphone is active. "
         "We cannot say any app is more accurate.</p>\n"),
     "small": (
-        "<p>Mentioned once or twice: iOS 18 is required (Wispr Flow needs iOS 18.3; Speakboard runs on iOS 17), no translation, no dark mode, "
-        "and long or repeating tutorials (3 reviews).</p>\n"),
+        "<p>Mentioned once each: iOS 18 is required (Wispr Flow needs iOS 18.3; Speakboard runs on iOS 17), no translation and no dark mode. "
+        "Long or repeating tutorials come up in 3 reviews.</p>\n"),
     "leave": (
         "<p>US App Store prices " + AS_OF + ".</p>\n" + TABLE +
         "<p>Wispr Flow still offers more than 100 languages, AI editing and Windows and Android apps.</p>\n"),

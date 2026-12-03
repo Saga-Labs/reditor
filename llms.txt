@@ -108,7 +108,7 @@
 - [Drop](https://apps.apple.com/app/apple-store/id1462269642?pt=118348020&ct=reditor-drop&mt=8): breathing sessions and nature sounds with a growing garden; free, Pro monthly or lifetime.
 - [3 Tasks](https://apps.apple.com/app/apple-store/id1553693943?pt=118348020&ct=reditor-3tasks&mt=8): to-do list of three tasks a day with a timer on each; free, one-time Pro.
 - [CarScreen](https://apps.apple.com/app/apple-store/id6833951195?pt=118348020&ct=reditor-carscreen&mt=8): car dashboard widgets and your own videos on the car screen while parked, in cars that support it; free car check, then one payment.
-- [Speakboard](https://apps.apple.com/app/apple-store/id6834709098?pt=118348020&ct=reditor-speakboard&mt=8): voice dictation keyboard for iPhone and Mac that turns speech into text on the device; free weekly words, Pro monthly or yearly.
+- [Speakboard](https://apps.apple.com/app/apple-store/id6834709098?pt=118348020&ct=reditor-speakboard&mt=8): voice dictation for iPhone, as a keyboard, and for Mac; speech becomes text on the device; free weekly words, Pro monthly or yearly.
 
 ## About
 

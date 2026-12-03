@@ -209,7 +209,7 @@ OUR_LLMS = [("Dora", 6754180384, "AI video and image generator for iPhone and do
             ("Drop", 1462269642, "breathing sessions and nature sounds with a growing garden; free, Pro monthly or lifetime."),
             ("3 Tasks", 1553693943, "to-do list of three tasks a day with a timer on each; free, one-time Pro."),
             ("CarScreen", 6833951195, "car dashboard widgets and your own videos on the car screen while parked, in cars that support it; free car check, then one payment."),
-            ("Speakboard", 6834709098, "voice dictation keyboard for iPhone and Mac that turns speech into text on the device; free weekly words, Pro monthly or yearly.")]
+            ("Speakboard", 6834709098, "voice dictation for iPhone, as a keyboard, and for Mac; speech becomes text on the device; free weekly words, Pro monthly or yearly.")]
 
 OUR_IDS = {"1667947372", "6754878073", "1143691286", "6754180384",
            "1553693943", "1462269642", "1662608035", "1532670722", "6833951195", "6834709098"}
