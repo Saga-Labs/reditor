@@ -30,7 +30,7 @@ BING_META = '<meta name="msvalidate.01" content="9DC742D40B7AE2CB77616DE48BE1528
 INDEXNOW_KEY = "870d0f45c495fc54876afbd176539771"
 PT = "118348020"  # App Store provider token for campaign links
 
-PAGE_MODULES = ["sora", "private_llm", "dance_video", "chaton", "image_video", "es_alternativas", "private_chat", "ollama_alt", "nov02_video", "nov02_alts", "nov03_seedance", "nov03_midjourney", "nov03_perplexity", "nov03_deepseek", "nov03_watermark", "nov03_grok", "nov03_google_video", "nov03_nano_banana", "nov03_chatgpt_image", "nov03_lm_studio", "nov03_keepsafe", "nov03_calculator_vault", "nov03_blockfolio", "nov03_chatgpt_plus", "nov03_headspace", "nov03_endel", "nov03_forest", "nov05_luma", "nov05_sora_chatgpt", "nov08_trump_crypto", "nov14_car_video", "nov19_vault_no_ads"]
+PAGE_MODULES = ["sora", "private_llm", "dance_video", "chaton", "image_video", "es_alternativas", "private_chat", "ollama_alt", "nov02_video", "nov02_alts", "nov03_seedance", "nov03_midjourney", "nov03_perplexity", "nov03_deepseek", "nov03_watermark", "nov03_grok", "nov03_google_video", "nov03_nano_banana", "nov03_chatgpt_image", "nov03_lm_studio", "nov03_keepsafe", "nov03_calculator_vault", "nov03_blockfolio", "nov03_chatgpt_plus", "nov03_headspace", "nov03_endel", "nov03_forest", "nov05_luma", "nov05_sora_chatgpt", "nov08_trump_crypto", "nov14_car_video", "nov19_vault_no_ads", "dec03_wispr_complaints"]
 
 T = {
     "en": {
@@ -41,7 +41,7 @@ T = {
         "faq": "Frequently asked questions", "sources": "Sources",
         "who": "Who should use what", "cases": "Use cases",
         "method": "How we checked",
-        "footer": "Reditor is run by Saga Labs, which makes Dora, Pinku, Brainy, Ask AI, Photo Vault, Crypton, Drop, 3 Tasks and CarScreen, some of the apps we compare.",
+        "footer": "Reditor is run by Saga Labs, which makes Dora, Pinku, Brainy, Ask AI, Photo Vault, Crypton, Drop, 3 Tasks, CarScreen and Speakboard, some of the apps we compare.",
         "about": "About and method", "home": "All alternatives",
         "ratings": "ratings", "store_page": "App Store page",
     },
@@ -53,7 +53,7 @@ T = {
         "faq": "Preguntas frecuentes", "sources": "Fuentes",
         "who": "Cuál elegir según tu caso", "cases": "Casos de uso",
         "method": "Cómo lo comprobamos",
-        "footer": "Reditor es de Saga Labs, que hace Dora, Pinku, Brainy y Ask AI, algunas de las apps que comparamos.",
+        "footer": "Reditor es de Saga Labs, que hace Dora, Pinku, Brainy, Ask AI y Speakboard, algunas de las apps que comparamos.",
         "about": "Quiénes somos y método", "home": "Todas las alternativas",
         "ratings": "valoraciones", "store_page": "Ficha en el App Store",
     },
@@ -115,6 +115,7 @@ HOME_SECTIONS = [
     ("crypto", {"en": "Crypto trackers", "es": "Apps para seguir cripto"}),
     ("wellbeing", {"en": "Sleep, meditation and focus", "es": "Sueño, meditación y concentración"}),
     ("car", {"en": "Car screen and CarPlay", "es": "Pantalla del coche y CarPlay"}),
+    ("dictation", {"en": "Voice dictation", "es": "Dictado por voz"}),
 ]
 HOME_GROUPS = {
     "ai-video": {"sora", "dance-video", "viggle-alt", "image-to-video", "ugc-ads", "kling-alt", "runway-alt", "pika-alt", "hailuo-alt", "pixverse-alt", "seedance-alt", "no-watermark", "google-video", "luma-alt", "sora-chatgpt"},
@@ -125,6 +126,7 @@ HOME_GROUPS = {
     "crypto": {"blockfolio-alt", "trump-crypto-news"},
     "wellbeing": {"headspace-alt", "endel-alt", "forest-alt"},
     "car": {"car-video-complaints"},
+    "dictation": {"wispr-complaints"},
 }
 
 MORE_RELATED = {
@@ -206,10 +208,11 @@ OUR_LLMS = [("Dora", 6754180384, "AI video and image generator for iPhone and do
             ("Crypton", 1143691286, "crypto price and portfolio tracker with P&L per coin and widgets; free, optional account."),
             ("Drop", 1462269642, "breathing sessions and nature sounds with a growing garden; free, Pro monthly or lifetime."),
             ("3 Tasks", 1553693943, "to-do list of three tasks a day with a timer on each; free, one-time Pro."),
-            ("CarScreen", 6833951195, "car dashboard widgets and your own videos on the car screen while parked, in cars that support it; free car check, then one payment.")]
+            ("CarScreen", 6833951195, "car dashboard widgets and your own videos on the car screen while parked, in cars that support it; free car check, then one payment."),
+            ("Speakboard", 6834709098, "voice dictation keyboard for iPhone and Mac that turns speech into text on the device; free weekly words, Pro monthly or yearly.")]
 
 OUR_IDS = {"1667947372", "6754878073", "1143691286", "6754180384",
-           "1553693943", "1462269642", "1662608035", "1532670722", "6833951195"}
+           "1553693943", "1462269642", "1662608035", "1532670722", "6833951195", "6834709098"}
 
 
 PLAY = {"6754180384": "com.sagalabs.aivideo", "1532670722": "com.sagalabs.photovault"}  # Android (24 nov 2026)
@@ -453,7 +456,8 @@ def news_html(p, alternates):
     upd = human_date(p["updated"], lang)
     crypton = store_link(1143691286, p["ct"])
     carscreen = store_link(6833951195, p["ct"])
-    fill = lambda h: h.replace("{CRYPTON}", esc(crypton)).replace("{CARSCREEN}", esc(carscreen))
+    speakboard = store_link(6834709098, p["ct"])
+    fill = lambda h: h.replace("{CRYPTON}", esc(crypton)).replace("{CARSCREEN}", esc(carscreen)).replace("{SPEAKBOARD}", esc(speakboard))
     article = {
         "@context": "https://schema.org", "@type": "NewsArticle",
         "headline": p["h1"], "description": p["description"],
@@ -540,7 +544,7 @@ def simple_page(lang, path, title, description, body_html, alternates=(), ld=())
 # articulo (<5 descargas/dia); la atribucion por pagina sale del evento store_click de umami.js.
 CT_SLUG = {"6754180384": "dora", "1532670722": "photovault", "6754878073": "pinku", "6833951195": "carscreen",
            "1662608035": "askai", "1667947372": "brainy", "1462269642": "drop", "1143691286": "crypton",
-           "1553693943": "3tasks"}
+           "1553693943": "3tasks", "6834709098": "speakboard"}
 _CT_URL = re.compile(r'https://apps\.apple\.com/[^"\'\s<>()]*?/id(\d+)[^"\'\s<>()]*')
 
 
@@ -640,14 +644,14 @@ def main():
             intro = ("<h1>Alternatives to iPhone apps, checked on the App Store</h1>"
                      "<p>One page per app people are leaving: what to use instead, and what you gain or lose with each option. "
                      "Every price, version and privacy label is copied from the App Store on the date shown on each page.</p>"
-                     "<p class=\"disclosure\">Reditor is run by Saga Labs, an app studio. When one of our apps is an alternative, it is one more option, not first by default, and the footer of every page names our apps. Competitors are named with their real data, good and bad. On this site, our apps are Dora, Pinku, Brainy, Ask AI, Photo Vault, Crypton, Drop and 3 Tasks.</p>")
+                     "<p class=\"disclosure\">Reditor is run by Saga Labs, an app studio. When one of our apps is an alternative, it is one more option, not first by default, and the footer of every page names our apps. Competitors are named with their real data, good and bad. On this site, our apps are Dora, Pinku, Brainy, Ask AI, Photo Vault, Crypton, Drop, 3 Tasks and Speakboard.</p>")
         else:
             title = "Mejores alternativas a apps populares de iPhone (2026): Reditor"
             desc = "Mejores alternativas a Sora, ChatOn, Viggle AI, Private LLM y más en iPhone y Mac, con precios y privacidad comprobados en el App Store."
             intro = ("<h1>Alternativas a apps de iPhone, comprobadas en el App Store</h1>"
                      "<p>Una página por cada app que la gente deja: qué usar en su lugar y qué ganas o pierdes con cada opción. "
                      "Cada precio, versión y etiqueta de privacidad está copiado del App Store en la fecha que pone cada página.</p>"
-                     "<p class=\"disclosure\">Reditor es de Saga Labs, un estudio de apps. Cuando una de nuestras apps es una alternativa, es una opción más, no va primera por defecto, y el pie de cada página nombra nuestras apps. Las demás aparecen con sus datos reales, buenos y malos. En esta web, nuestras apps son Dora, Pinku, Brainy y Ask AI.</p>")
+                     "<p class=\"disclosure\">Reditor es de Saga Labs, un estudio de apps. Cuando una de nuestras apps es una alternativa, es una opción más, no va primera por defecto, y el pie de cada página nombra nuestras apps. Las demás aparecen con sus datos reales, buenos y malos. En esta web, nuestras apps son Dora, Pinku, Brainy, Ask AI y Speakboard.</p>")
         def card(q, cls, first=False, sizes="(max-width: 700px) 100vw, 400px"):
             sec = section_of(q["group"])
             img = hero_img(q, first, sizes)
@@ -681,7 +685,7 @@ def main():
                                 home_alts, home_ld))
 
     about_en = """<h1>About Reditor and how we check</h1>
-<p>Reditor is run by <a href="https://aisagalab.com/">Saga Labs</a>, a small studio that makes iPhone apps (Photo Vault, Drop, Pinku, 3 Tasks, Crypton, CarScreen, Dora, Ask AI and Brainy). Contact: sagalabs@proton.me.</p>
+<p>Reditor is run by <a href="https://aisagalab.com/">Saga Labs</a>, a small studio that makes iPhone apps (Photo Vault, Drop, Pinku, 3 Tasks, Crypton, CarScreen, Dora, Ask AI, Brainy and Speakboard). Contact: sagalabs@proton.me.</p>
 <h2>Our apps are one more option, and we say which</h2>
 <p>When one of our apps fits a question, it is included as one more option, placed where it fits rather than first, and the footer of every page names our apps. Competitors are linked to their normal App Store pages and shown with their real data, including where they are better than ours.</p>
 <h2>What we check</h2>
@@ -692,7 +696,7 @@ def main():
 <p>We recheck each page about once a month. The "Updated" date only changes when the data has actually been checked again.</p>
 """
     about_es = """<h1>Quiénes somos y cómo comprobamos</h1>
-<p>Reditor es de <a href="https://aisagalab.com/">Saga Labs</a>, un estudio pequeño que hace apps de iPhone (Photo Vault, Drop, Pinku, 3 Tasks, Crypton, Dora, Ask AI y Brainy). Contacto: sagalabs@proton.me.</p>
+<p>Reditor es de <a href="https://aisagalab.com/">Saga Labs</a>, un estudio pequeño que hace apps de iPhone (Photo Vault, Drop, Pinku, 3 Tasks, Crypton, Dora, Ask AI, Brainy y Speakboard). Contacto: sagalabs@proton.me.</p>
 <h2>Nuestras apps son una opción más, y lo decimos</h2>
 <p>Cuando una de nuestras apps encaja, aparece como una opción más, en el puesto que le corresponde y no primera, y el pie de cada página nombra nuestras apps. Las demás llevan enlace a su ficha normal del App Store y aparecen con sus datos reales, también donde son mejores que la nuestra.</p>
 <h2>Qué comprobamos</h2>
