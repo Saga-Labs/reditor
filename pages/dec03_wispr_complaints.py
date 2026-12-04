@@ -19,7 +19,7 @@ Data checked 3 Dec 2026:
 - Apple Dictation: Apple's iPhone user guide, "Dictate text on iPhone" (processed on the iPhone in many languages, no
   internet needed).
 - Speakboard: App Store page and iTunes lookup, 3 Dec (id 6834709098, version 1.0, free, iOS 17.0 or later, Pro $5.99 a
-  month, $29.99 a year, no ratings yet); free limit and behavior from the Speakboard fact sheet of 3 Dec.
+  month, $29.99 a year, no ratings yet); free limit and behavior from the Speakboard fact sheet of 3 Dec; works without internet on iPhone: maker's test of 4 Dec (iPhone only, not tested on Mac).
 """
 
 D = "2026-12-03"
@@ -105,7 +105,7 @@ PAGES = [{
         ("leave", "If you leave Wispr Flow", ""),
         ("checklist", "Before you switch: a 3-line check", ul([
             "Which complaint is yours? A different dictation keyboard does not fix the typing keyboard or the Duo.",
-            "Do you need dictation with no internet? Wispr Flow needs a connection. Apple says its own dictation works without one in many languages; check any other app before you rely on it.",
+            "Do you need dictation with no internet? Wispr Flow needs a connection. Apple says its own dictation works without one in many languages; check any other app before you rely on it. On iPhone, after the one-time download of the speech model, Speakboard dictates without internet, in airplane mode too. Saga Labs, which makes Speakboard, tested it on an iPhone on December 4, 2026 (App Store version 1.0).",
             "Does the app run on your iOS version? Wispr Flow needs iOS 18.3 or later."])),
     ],
     "faq": [
@@ -178,6 +178,7 @@ _B = {
         "the dictation ends with an error after 60 seconds.</p>\n"
         "<p><strong>Fix:</strong> tap Retry, which sends your saved recording again; a recording that stalls is saved to History. Check "
         "your connection and sign-in. Apple says its dictation needs no internet in many languages, so that cause does not apply there. "
+        "On iPhone, after the one-time download of the speech model, Speakboard dictates without internet, in airplane mode too. Saga Labs, which makes Speakboard, tested it on an iPhone on December 4, 2026 (App Store version 1.0). "
         "We cannot say any app is more reliable.</p>\n"),
     "duo": (
         "<p>5 of the 47, written between October 24 and November 18. &ldquo;This is unusable on the iPhone duo&rdquo; (1 star, October). "
