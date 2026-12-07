@@ -16,7 +16,7 @@ PAGES = [{
         ("microphone", "The microphone is missing, quiet or muffled",
          "<p>For a missing keyboard microphone, first check Settings → General → Keyboard → Enable Dictation. If the microphone appears but words disappear, disconnect a headset and make a short recording in Voice Memos while speaking toward the bottom of the iPhone. Play it back. Clear speech there gives you a reason to investigate the keyboard next. Muffled audio there too is a reason to follow Apple’s microphone checks before paying for another recognizer.</p>"),
         ("alternative", "When trying another dictation app makes sense",
-         '<p>When your recording is clear but the same names still come out wrong, repeat the Notes exercise with another recognizer. Keep the room, sentence and speaking pace the same. Count the names and times you would have to change before sending. Saga Labs, Reditor’s publisher, makes <a href="{SPEAKBOARD}">an on-device dictation keyboard</a>. Set it up and download the model first. A second keyboard earns its place if it saves you corrections in your own messages.</p>')
+         '<p>When your recording is clear but the same names still come out wrong, repeat the Notes exercise with another recognizer. Keep the room, sentence and speaking pace the same. Count the names and times you would have to change before sending. Saga Labs, Reditor’s publisher, makes <a href="{SPEAKBOARD}">an on-device dictation keyboard</a>. Set it up and download the model first. A second keyboard earns its place if it saves you corrections in your own messages. <a href="https://aisagalab.com/speakboard/demo/?utm_source=reditor">Watch the iPhone keyboard example</a>.</p>')
     ],
     "faq": [("Does the iPhone keyboard microphone send the message?", "Keyboard Dictation inserts text in the active field. You can review it before tapping Send. Siri also supports a separate voice command to send a message.")],
     "related": ["wispr-complaints"],
@@ -39,7 +39,7 @@ PAGES.append({
         ("microphone", "マイクが出ない、声が小さい、途中で言葉が抜ける",
          "<p>キーボードにマイクが出ない場合は、「設定」→「一般」→「キーボード」→「音声入力を有効にする」を確認します。マイクは表示されるのに言葉が抜ける場合は、イヤホンなどを外し、「ボイスメモ」でiPhoneの底部に向かって短い文を録音します。再生した声もこもっていれば、別のアプリを買う前にAppleのマイクの確認手順を試しましょう。はっきり録れていれば、入力言語や認識結果を次に調べられます。</p>"),
         ("alternative", "別の音声入力キーボードを試す目安",
-         '<p>録音が明瞭でも同じ名前や時刻を何度も直すなら、同じ部屋、同じ文章、同じ話す速さで別の認識モデルを試してみてください。Reditorの運営元Saga Labsも、<a href="{SPEAKBOARD}">端末内で音声認識するキーボード</a>を提供しています。最初にモデルをダウンロードし、送れる状態になるまでに何か所を手直ししたかを比べます。</p>')
+         '<p>録音が明瞭でも同じ名前や時刻を何度も直すなら、同じ部屋、同じ文章、同じ話す速さで別の認識モデルを試してみてください。Reditorの運営元Saga Labsも、<a href="{SPEAKBOARD}">端末内で音声認識するキーボード</a>を提供しています。最初にモデルをダウンロードし、送れる状態になるまでに何か所を手直ししたかを比べます。<a href="https://aisagalab.com/speakboard/ja/demo/?utm_source=reditor">iPhoneでの操作を動画で見る</a></p>')
     ],
     "faq": [("キーボードで音声入力すると、そのままメッセージが送られますか？", "キーボードの音声入力は入力欄に文字を入れます。「送信」をタップする前に本文と宛先を確認できます。Siriにメッセージの送信を頼む操作は別に用意されています。")],
     "sources_html": ['<a href="https://support.apple.com/ja-jp/guide/iphone/iph2c0651d2/ios">Apple：iPhoneでテキストを音声入力する</a>', '<a href="https://support.apple.com/ja-jp/guide/iphone/iph80059011d/ios">Apple：Siriで電話やメッセージを使う</a>', '<a href="https://support.apple.com/ja-jp/101600">Apple：iPhoneのマイクが機能しない場合</a>'],
