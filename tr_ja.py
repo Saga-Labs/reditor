@@ -40,7 +40,7 @@ ABOUT = {"title": "Reditorについてとアプリの確認方法",
 <p>各ページはおよそ月に1回、確認し直します。「更新日」は、データを実際に確認し直したときだけ変わります。</p>
 """}
 
-SECTIONS = {"car": "車載画面とCarPlay", "ai-video": "写真やテキストからAI動画", "ai-image": "AI画像生成", "ai-chat": "AIチャットアプリ",
+SECTIONS = {"dictation": "音声入力", "car": "車載画面とCarPlay", "ai-video": "写真やテキストからAI動画", "ai-image": "AI画像生成", "ai-chat": "AIチャットアプリ",
             "offline-ai": "プライベートなオフラインAI", "privacy": "写真の保管とプライバシー", "crypto": "仮想通貨トラッカー",
             "wellbeing": "睡眠・瞑想・集中"}
 
