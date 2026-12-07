@@ -30,7 +30,7 @@ BING_META = '<meta name="msvalidate.01" content="9DC742D40B7AE2CB77616DE48BE1528
 INDEXNOW_KEY = "870d0f45c495fc54876afbd176539771"
 PT = "118348020"  # App Store provider token for campaign links
 
-PAGE_MODULES = ["sora", "private_llm", "dance_video", "chaton", "image_video", "es_alternativas", "private_chat", "ollama_alt", "nov02_video", "nov02_alts", "nov03_seedance", "nov03_midjourney", "nov03_perplexity", "nov03_deepseek", "nov03_watermark", "nov03_grok", "nov03_google_video", "nov03_nano_banana", "nov03_chatgpt_image", "nov03_lm_studio", "nov03_keepsafe", "nov03_calculator_vault", "nov03_blockfolio", "nov03_chatgpt_plus", "nov03_headspace", "nov03_endel", "nov03_forest", "nov05_luma", "nov05_sora_chatgpt", "nov08_trump_crypto", "nov14_car_video", "nov19_vault_no_ads", "dec03_wispr_complaints"]
+PAGE_MODULES = ["sora", "private_llm", "dance_video", "chaton", "image_video", "es_alternativas", "private_chat", "ollama_alt", "nov02_video", "nov02_alts", "nov03_seedance", "nov03_midjourney", "nov03_perplexity", "nov03_deepseek", "nov03_watermark", "nov03_grok", "nov03_google_video", "nov03_nano_banana", "nov03_chatgpt_image", "nov03_lm_studio", "nov03_keepsafe", "nov03_calculator_vault", "nov03_blockfolio", "nov03_chatgpt_plus", "nov03_headspace", "nov03_endel", "nov03_forest", "nov05_luma", "nov05_sora_chatgpt", "nov08_trump_crypto", "nov14_car_video", "nov19_vault_no_ads", "dec03_wispr_complaints", "dec07_iphone_dictation"]
 
 T = {
     "en": {
@@ -126,7 +126,7 @@ HOME_GROUPS = {
     "crypto": {"blockfolio-alt", "trump-crypto-news"},
     "wellbeing": {"headspace-alt", "endel-alt", "forest-alt"},
     "car": {"car-video-complaints"},
-    "dictation": {"wispr-complaints"},
+    "dictation": {"wispr-complaints", "iphone-dictation-errors"},
 }
 
 MORE_RELATED = {
@@ -459,7 +459,7 @@ def news_html(p, alternates):
     speakboard = store_link(6834709098, p["ct"])
     fill = lambda h: h.replace("{CRYPTON}", esc(crypton)).replace("{CARSCREEN}", esc(carscreen)).replace("{SPEAKBOARD}", esc(speakboard))
     article = {
-        "@context": "https://schema.org", "@type": "NewsArticle",
+        "@context": "https://schema.org", "@type": "Article" if p.get("kind") == "guide" else "NewsArticle",
         "headline": p["h1"], "description": p["description"],
         "inLanguage": lang, "datePublished": p["published"], "dateModified": p["updated"],
         "mainEntityOfPage": page_url(p),
@@ -629,7 +629,7 @@ def main():
     for p in pages:
         alts = [(q["lang"], page_url(q)) for q in by_group[p["group"]]]
         alts.append(("x-default", page_url(next(q for q in by_group[p["group"]] if q["lang"] == "en"))))
-        write(p["path"], (news_html if p.get("kind") == "news" else ranking_html)(p, alts))
+        write(p["path"], (news_html if p.get("kind") in ("news", "guide") else ranking_html)(p, alts))
 
     # Home pages
     for lang in active_langs():
