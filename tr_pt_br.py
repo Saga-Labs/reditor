@@ -44,7 +44,7 @@ ABOUT = {
 """,
 }
 
-SECTIONS = {"car": "Tela do carro e CarPlay", "ai-video": "Vídeo com IA a partir de uma foto ou de um texto", "ai-image": "Imagens com IA", "ai-chat": "Apps de chat com IA",
+SECTIONS = {"duo": "iPhone Duo", "car": "Tela do carro e CarPlay", "ai-video": "Vídeo com IA a partir de uma foto ou de um texto", "ai-image": "Imagens com IA", "ai-chat": "Apps de chat com IA",
             "offline-ai": "IA privada e offline", "privacy": "Cofres de fotos e privacidade", "crypto": "Apps para acompanhar criptomoedas",
             "wellbeing": "Sono, meditação e foco"}
 

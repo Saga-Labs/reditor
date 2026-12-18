@@ -30,7 +30,7 @@ BING_META = '<meta name="msvalidate.01" content="9DC742D40B7AE2CB77616DE48BE1528
 INDEXNOW_KEY = "870d0f45c495fc54876afbd176539771"
 PT = "118348020"  # App Store provider token for campaign links
 
-PAGE_MODULES = ["sora", "private_llm", "dance_video", "chaton", "image_video", "es_alternativas", "private_chat", "ollama_alt", "nov02_video", "nov02_alts", "nov03_seedance", "nov03_midjourney", "nov03_perplexity", "nov03_deepseek", "nov03_watermark", "nov03_grok", "nov03_google_video", "nov03_nano_banana", "nov03_chatgpt_image", "nov03_lm_studio", "nov03_keepsafe", "nov03_calculator_vault", "nov03_blockfolio", "nov03_chatgpt_plus", "nov03_headspace", "nov03_endel", "nov03_forest", "nov05_luma", "nov05_sora_chatgpt", "nov08_trump_crypto", "nov14_car_video", "nov19_vault_no_ads", "dec03_wispr_complaints", "dec07_iphone_dictation", "dec09_christian_meditation", "dec09_bible_sleep", "dec09_advent", "dec09_bible_teens", "dec09_encrypted_vault"]
+PAGE_MODULES = ["sora", "private_llm", "dance_video", "chaton", "image_video", "es_alternativas", "private_chat", "ollama_alt", "nov02_video", "nov02_alts", "nov03_seedance", "nov03_midjourney", "nov03_perplexity", "nov03_deepseek", "nov03_watermark", "nov03_grok", "nov03_google_video", "nov03_nano_banana", "nov03_chatgpt_image", "nov03_lm_studio", "nov03_keepsafe", "nov03_calculator_vault", "nov03_blockfolio", "nov03_chatgpt_plus", "nov03_headspace", "nov03_endel", "nov03_forest", "nov05_luma", "nov05_sora_chatgpt", "nov08_trump_crypto", "nov14_car_video", "nov19_vault_no_ads", "dec03_wispr_complaints", "dec07_iphone_dictation", "dec09_christian_meditation", "dec09_bible_sleep", "dec09_advent", "dec09_bible_teens", "dec09_encrypted_vault", "dec18_iphone_duo_relax"]
 
 T = {
     "en": {
@@ -114,6 +114,7 @@ HOME_SECTIONS = [
     ("privacy", {"en": "Photo vaults and privacy", "es": "Bóvedas de fotos y privacidad"}),
     ("crypto", {"en": "Crypto trackers", "es": "Apps para seguir cripto"}),
     ("wellbeing", {"en": "Sleep, meditation and focus", "es": "Sueño, meditación y concentración"}),
+    ("duo", {"en": "iPhone Duo", "es": "iPhone Duo"}),
     ("car", {"en": "Car screen and CarPlay", "es": "Pantalla del coche y CarPlay"}),
     ("dictation", {"en": "Voice dictation", "es": "Dictado por voz"}),
     ("faith", {"en": "Bible, prayer and meditation", "es": "Biblia, oración y meditación"}),
@@ -126,6 +127,7 @@ HOME_GROUPS = {
     "privacy": {"keepsafe-alt", "calculator-vault", "vault-no-ads", "encrypted-vault"},
     "crypto": {"blockfolio-alt", "trump-crypto-news"},
     "wellbeing": {"headspace-alt", "endel-alt", "forest-alt"},
+    "duo": {"iphone-duo-relax"},
     "car": {"car-video-complaints"},
     "dictation": {"wispr-complaints", "iphone-dictation-errors"},
     "faith": {"christian-meditation", "bible-sleep", "advent-apps", "bible-teens"},
@@ -464,7 +466,7 @@ def news_html(p, alternates):
     crypton = store_link(1143691286, p["ct"])
     carscreen = store_link(6833951195, p["ct"])
     speakboard = store_link(6834709098, p["ct"])
-    fill = lambda h: h.replace("{CRYPTON}", esc(crypton)).replace("{CARSCREEN}", esc(carscreen)).replace("{SPEAKBOARD}", esc(speakboard))
+    fill = lambda h: h.replace("{CRYPTON}", esc(crypton)).replace("{CARSCREEN}", esc(carscreen)).replace("{SPEAKBOARD}", esc(speakboard)).replace("{DORA}", esc(store_link(6754180384, p["ct"]))).replace("{DROP}", esc(store_link(1462269642, p["ct"])))
     article = {
         "@context": "https://schema.org", "@type": "Article" if p.get("kind") == "guide" else "NewsArticle",
         "headline": p["h1"], "description": p["description"],

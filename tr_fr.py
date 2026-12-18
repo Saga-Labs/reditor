@@ -40,7 +40,7 @@ ABOUT = {"title": "À propos de Reditor et de notre façon de vérifier les appl
 <p>Nous revérifions chaque page environ une fois par mois. La date « Mis à jour » ne change que lorsque les données ont réellement été revérifiées.</p>
 """}
 
-SECTIONS = {"car": "Écran de voiture et CarPlay", "ai-video": "Vidéo IA à partir d'une photo ou d'un texte", "ai-image": "Images IA", "ai-chat": "Applis de chat IA",
+SECTIONS = {"duo": "iPhone Duo", "car": "Écran de voiture et CarPlay", "ai-video": "Vidéo IA à partir d'une photo ou d'un texte", "ai-image": "Images IA", "ai-chat": "Applis de chat IA",
             "offline-ai": "IA privée et hors ligne", "privacy": "Coffres-forts photo et confidentialité", "crypto": "Suivi de cryptos",
             "wellbeing": "Sommeil, méditation et concentration"}
 

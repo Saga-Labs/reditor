@@ -42,7 +42,7 @@ ABOUT = {"title": "Über Reditor und wie wir Apps prüfen",
 <p>Wir prüfen jede Seite etwa einmal im Monat neu. Das Datum bei „Aktualisiert“ ändert sich nur, wenn die Daten tatsächlich erneut geprüft wurden.</p>
 """}
 
-SECTIONS = {"car": "Autodisplay und CarPlay", "ai-video": "KI-Video aus Foto oder Text", "ai-image": "KI-Bilder", "ai-chat": "KI-Chat-Apps",
+SECTIONS = {"duo": "iPhone Duo", "car": "Autodisplay und CarPlay", "ai-video": "KI-Video aus Foto oder Text", "ai-image": "KI-Bilder", "ai-chat": "KI-Chat-Apps",
             "offline-ai": "Private KI und Offline-KI", "privacy": "Foto-Tresore und Datenschutz", "crypto": "Krypto-Tracker",
             "wellbeing": "Schlaf, Meditation und Fokus"}
 
